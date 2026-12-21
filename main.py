@@ -70,6 +70,18 @@ def audit_position(text: str) -> dict[str, bool]:
     return checks
 
 
+def char_budget_report(text: str) -> str:
+    """Summarise how much of the character budget the entry uses."""
+    used = len(text)
+    remaining = MAX_CHARS - used
+    words = len(text.split())
+    pct = used / MAX_CHARS * 100
+    return (
+        f"budget: {used}/{MAX_CHARS} chars ({pct:.1f}%), "
+        f"{remaining} remaining, {words} words"
+    )
+
+
 def main() -> int:
     entry = validate_entry(ENTRY)
     audit_position(entry)
@@ -93,7 +105,7 @@ def main() -> int:
         raise ValueError("read-back entry does not match the original entry")
 
     print(read_back)
-    print(f"({len(read_back)} characters, written to {OUTPUT_PATH})")
+    print(f"({char_budget_report(read_back)}, written to {OUTPUT_PATH})")
     return 0
 
 
